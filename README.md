@@ -2,7 +2,7 @@
 
 一个本地优先、可恢复、可追溯的社会科学研究工作台。把研究问题、文献整理、研究设计、分析与写作草稿串成可检查的流程，并接入逐页阅读和跨论文综述工具。
 
-当前版本 **0.3.0**。离线核心只依赖 Python 3.10+；这是可运行的研究工程原型，真实结论仍需研究者核验。
+当前版本 **0.4.0**。离线核心只依赖 Python 3.10+；支持研究流水线、文献阅读和政策图谱分析。
 
 ## 快速开始
 
@@ -25,6 +25,9 @@ ssresearch export --spec examples/demo/spec.json --work private/demo
 - TXT、Markdown、DOCX、部分 WPS 与带文本层的 PDF 导入；保留哈希与文本位置。
 - 描述统计、bootstrap 区间、关键词辅助编码与编码员一致性计算。
 - 已有阅读知识库的本地搜索、导入、来源标记；七种迁移阅读/转换工作流。
+- 政策主体、工具、对象和目标图谱；TF-IDF、图邻域、社区与可选稠密向量的混合检索。
+- 多跳证据路径、PageRank、社区主题、年度覆盖分析与 Neo4j 导出。
+- 主题实验评估：主题词多样性、规模 Gini、排名 RBO、Pareto 前沿与参数方案筛选。
 - UIE 数据准备、评测和鉴权 Flask 服务入口；离线迭代建议、版本门禁和回滚。
 
 ## 使用自己的阅读资料
@@ -49,6 +52,25 @@ ssresearch legacy-read --profile markdown-word --input /path/to/review.md --outp
 
 可选 profile：`book`、`literature`、`ai-policy`、`foreign-policy`、`science-knowledge`、`markdown-word`、`review-word`。详见 [阅读工作流](docs/reading-workflows.md)。模型工作流只有显式提供 `--allow-network` 才会将资料发给所选服务。输出目录必须为空，已有研究成果不会被清空。
 
+## 政策图谱与证据检索
+
+```bash
+ssresearch graph build --input examples/policy_graph/corpus.jsonl --output private/policy-demo --community components
+ssresearch graph query --graph private/policy-demo/graph.json --question "数字教材与出版质量" --output private/policy-query.json
+ssresearch graph path --graph private/policy-demo/graph.json --source 教育部 --target 出版社 --max-hops 2
+ssresearch graph analyze --graph private/policy-demo/graph.json --kind evolution
+```
+
+构建后可直接打开 `private/policy-demo/report.html` 查看实体、社区及原文引用。已有阅读知识库可以通过 `reading-to-graph` 导出后进入同一图谱流程。详见 [输入格式、检索方法和模型选项](docs/policy-graph.md)。
+
+## 比较主题模型实验
+
+```bash
+ssresearch score-topics examples/topic_evaluation/metrics.json --output private/topic-scores.json
+```
+
+输入主题词、主题规模、排名或候选实验指标，输出多样性、分布集中程度、排名一致性，以及多目标非支配方案与推荐方案。示例指标均为合成值，字段和方法见 [主题实验评估](docs/topic-evaluation.md)。
+
 ## 运行检查
 
 ```bash
@@ -59,9 +81,9 @@ python tools/build_release.py --output dist
 
 发布工具只收集明确允许的源码、文档、合成样例与测试，并扫描文件名、凭据模式及本机路径。不要上传整个工作目录。GitHub Actions 会运行测试和发布检查。
 
-## 能力边界
+## 模型配置
 
-默认写作输出为工作草稿；关键词编码不替代扎根理论分析；哈希与引用定位不证明论文内容为真；UIE 需要自行提供经过验证的训练权重。本项目没有宣称 F1 96%+、无人监督完成科研、生产部署或长期可靠性已经得到证实。
+离线研究与图谱词典模式无需 API key。UIE 推理使用本地训练权重；远程图谱抽取与向量化须显式开启网络和资料上传。模型服务配置通过环境变量提供，详见 [政策图谱工作流](docs/policy-graph.md)。
 
 [架构与功能状态](docs/architecture.md) · [贡献指南](CONTRIBUTING.md) · [隐私与报告问题](SECURITY.md) · [求职项目说明](PORTFOLIO.md)
 

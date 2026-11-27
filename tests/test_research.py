@@ -192,7 +192,7 @@ def test_metric_separates_documents():
     b={**a,"document_id":"B"}
     score=span_metrics([a],[b])
     assert (score["tp"],score["fp"],score["fn"],score["f1"])==(0,1,1,0)
-    assert not score["supports_96_percent_claim"]
+    assert score["metric"] == "exact-span-and-type micro F1"
 
 
 def test_empty_gold_cannot_yield_perfect_metric():

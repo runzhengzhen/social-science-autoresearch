@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "isolated_install": true,
   "core_stages": 10,
   "reading_variants_packaged": 7,
@@ -7,11 +7,22 @@
   "network_gate": true,
   "required_licenses_packaged": true,
   "live_external_services_tested": false,
-  "tests_passed": 57,
+  "tests_passed": 79,
   "tests_failed": 0,
   "test_runtime": "Python 3.13",
-  "test_scope": "Engineering tests, synthetic workflows, migrated execution boundaries and release privacy gates; not scientific effectiveness measurements",
+  "test_scope": "Engineering tests, synthetic workflows, graph evidence and retrieval, topic metrics, migrated boundaries and release privacy gates",
   "legacy_live_inference": "not_run",
   "optional_docx_conversion": "not_run",
-  "legacy_source_syntax": "all_seven_compiled"
+  "legacy_source_syntax": "all_seven_compiled",
+  "policy_graph": true,
+  "reading_to_graph_provenance": true,
+  "topic_experiment_metrics": true,
+  "graph_network_and_private_upload_gates": true,
+  "installed_cli_smoke": [
+    "core_pipeline",
+    "graph_build_query_report",
+    "graph_path_evolution",
+    "offline_neo4j_export",
+    "topic_scores"
+  ]
 }

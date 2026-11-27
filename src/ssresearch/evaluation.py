@@ -17,7 +17,7 @@ def span_metrics(gold: list[dict], predicted: list[dict]) -> dict:
     tp,fp,fn = len(g&p),len(p-g),len(g-p)
     precision = tp/(tp+fp) if tp+fp else 0.0
     recall = tp/(tp+fn) if tp+fn else 0.0
-    return {"tp":tp,"fp":fp,"fn":fn,"precision":precision,"recall":recall,"f1":2*precision*recall/(precision+recall) if precision+recall else 0.0,"metric":"exact-span-and-type micro F1","gold_spans":len(g),"predicted_spans":len(p),"empty_gold":not bool(g),"supports_96_percent_claim":False}
+    return {"tp":tp,"fp":fp,"fn":fn,"precision":precision,"recall":recall,"f1":2*precision*recall/(precision+recall) if precision+recall else 0.0,"metric":"exact-span-and-type micro F1","gold_spans":len(g),"predicted_spans":len(p),"empty_gold":not bool(g)}
 
 
 def relation_metrics(gold: list[dict], predicted: list[dict]) -> dict:

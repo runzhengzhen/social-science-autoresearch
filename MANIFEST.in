@@ -3,7 +3,7 @@ include .env.example .gitignore .gitattributes requirements-verified.txt 启动�
 recursive-include .github *.yml
 recursive-include LICENSES *.txt
 recursive-include docs *.md *.json
-recursive-include examples *.json *.txt *.csv
+recursive-include examples *.json *.jsonl *.txt *.csv
 recursive-include tools *.py
 recursive-include tests *.py
 recursive-include src/ssresearch/skills *.md *.json

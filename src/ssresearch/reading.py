@@ -123,3 +123,26 @@ def import_reading(root: Path, output: Path, *, question: str, batch_size=80) ->
     result={"source_project":"AI-reads-books-page-by-page local variants","documents":len(records),"knowledge_points":sum(len(r["points"]) for r in records),"batches":batches,"records":manifest,"unsupported_json_files":unsupported,"network_calls":0,"legacy_scripts_executed":False,"verification":"Imported legacy knowledge is model-generated research material, not verified original-paper evidence"}
     atomic_write(output/"reading-import-manifest.json",json.dumps(result,ensure_ascii=False,indent=2))
     return {k:v for k,v in result.items() if k!="records"}
+
+
+def export_graph_corpus(root: Path, output: Path) -> dict:
+    """Bridge reading caches to graph records with point-level provenance."""
+    root = root.resolve()
+    output = output.resolve()
+    if output == root or root in output.parents or output.exists():
+        raise ResearchError("Use a new output file outside the reading project")
+    records, unsupported = load_knowledge(root)
+    if not records:
+        raise ResearchError("No supported reading caches found")
+    rows = []
+    for record in records:
+        for number, point in enumerate(record["points"], 1):
+            rows.append({"doc_id": record["id"], "para_id": str(number),
+                         "title": record["title"], "text": point,
+                         "source_file": record["relative_path"],
+                         "source_sha256": record["source_sha256"],
+                         "provenance": record["provenance"]})
+    private_directory(output.parent)
+    atomic_write(output, "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows))
+    return {"documents": len(records), "points": len(rows), "network_calls": 0,
+            "unsupported_json_files": unsupported, "output": str(output)}

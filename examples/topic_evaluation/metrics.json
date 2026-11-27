@@ -1,0 +1,12 @@
+{
+  "topics": [["数字教材", "出版质量", "教师"], ["人工智能", "学术诚信", "出版质量"]],
+  "top_n": 3,
+  "topic_sizes": [12, 18],
+  "rankings": [[["数字教材", "出版质量", "教师"], ["出版质量", "数字教材", "教师"]]],
+  "candidates": [
+    {"id": "balanced", "diversity": 0.82, "outlier_rate": 0.10},
+    {"id": "diverse", "diversity": 0.91, "outlier_rate": 0.24},
+    {"id": "dominated", "diversity": 0.75, "outlier_rate": 0.30}
+  ],
+  "objectives": {"diversity": "maximize", "outlier_rate": "minimize"}
+}

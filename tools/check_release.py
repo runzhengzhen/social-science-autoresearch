@@ -10,7 +10,7 @@ ROOT_FILES={"LICENSE","NOTICE","README.md","THIRD_PARTY_NOTICES.md","CONTRIBUTIN
             "SECURITY.md","PORTFOLIO.md","pyproject.toml","MANIFEST.in","requirements-verified.txt",
             "启动演示.command",".gitignore",".gitattributes",".env.example"}
 DIRECTORIES={"src","tests","docs","examples","tools","LICENSES",".github","integrations"}
-SUFFIXES={".py",".md",".txt",".json",".csv",".yml",".yaml",".toml"}
+SUFFIXES={".py",".md",".txt",".json",".jsonl",".csv",".yml",".yaml",".toml"}
 RUNTIME_DIRS={".git",".venv","venv","__pycache__",".pytest_cache","build","dist","private","runs"}
 PATTERNS={
     "private_home_path":re.compile(r"/(?:Users|home)/[A-Za-z0-9_.-]+|[A-Z]:\\{1,2}Users\\{1,2}[A-Za-z0-9_.-]+"),
