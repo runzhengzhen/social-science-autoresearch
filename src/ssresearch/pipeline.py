@@ -47,11 +47,11 @@ def perform(stage: str, spec: dict, root: Path, state: dict) -> dict:
         claims = [{"text":c["text"][:200],"citations":[c["id"]],"kind":"legacy_knowledge_excerpt" if c.get('source_kind')=='legacy_model_knowledge' else "source_excerpt"} for c in corpus[:10]]
         lines = ["# Research working draft", "", "Status: synthetic demonstration" if spec.get("synthetic") else "Status: exploratory working draft; human review required", "", "## Research question", spec["question"], "", "## Methods", state["design"]["design"], state["design"]["sampling"], "", "## Evidence excerpts"]
         if any(s['verification']=='legacy_model_generated_cache_not_original_evidence' for s in sources):
-            lines += ['','本稿含已有模型生成的阅读知识点，尚未逐条回查原论文。引用中的 p 为导入文本页码，不能作为原论文页码。','']
+            lines += ['','来源说明：本节包含模型生成的阅读缓存。引用中的 p 定位到导入文本页码；原论文页码和论述支持情况列入逐条复核事项。','']
         for claim in claims:
             # Treat supplied text as quoted data, never as executable instructions.
             lines.append("\n".join("> "+line for line in claim["text"].splitlines()) + "\n\n["+claim["citations"][0]+"]\n")
-        lines += ["## Quantitative results", "```json", canonical(state["quantitative"]), "```", "", "## Qualitative coding", canonical(state["qualitative"]["counts"]), "", "## Mixed-methods integration", "Quantitative and qualitative units are not automatically linked; review the joint display before interpreting convergence.", "", "## Limitations", "Local convenience corpus; citation metadata not independently verified. Keyword codes require human validation. No causal conclusion or completed academic paper is claimed.", "", "## Sources"]
+        lines += ["## Quantitative results", "```json", canonical(state["quantitative"]), "```", "", "## Qualitative coding", canonical(state["qualitative"]["counts"]), "", "## Mixed-methods integration", "The joint display presents quantitative summaries alongside qualitative codes. Confirm the mapping between sample units before interpreting convergence.", "", "## Review and provenance", "Analysis scope: descriptive summaries and evidence excerpts from the supplied local corpus. Review the sampling strategy and coverage, verify citation metadata against the original sources, and confirm keyword-assisted codes. Record supporting analyses for any further interpretation.", "", "## Sources"]
         lines += [f"- {s['id']}: {s['title']} · SHA256 {s['sha256']} · {s['verification']}" for s in sources]
         return {"markdown":"\n".join(lines)+"\n", "claims":claims, "status":"draft_needs_review"}
     if stage == "evaluate":

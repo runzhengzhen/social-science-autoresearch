@@ -2,7 +2,7 @@
 
 一个本地优先、可恢复、可追溯的社会科学研究工作台。把研究问题、文献整理、研究设计、分析与写作草稿串成可检查的流程，并接入逐页阅读和跨论文综述工具。
 
-当前版本 **0.5.0**。离线核心只依赖 Python 3.10+；支持研究流水线、文献阅读和政策图谱分析。
+当前版本 **0.5.1**。离线核心只依赖 Python 3.10+；支持研究流水线、文献阅读、政策图谱、编码整理与主题实验比较。
 
 ## 快速开始
 
@@ -24,7 +24,7 @@ ssresearch export --spec examples/demo/spec.json --work private/demo
 - 事务化检查点、输入与代码版本检测、事件链校验、断点续跑和设计审阅。
 - TXT、Markdown、DOCX、部分 WPS 与带文本层的 PDF 导入；保留哈希与文本位置。
 - 描述统计、bootstrap 区间、关键词辅助编码与编码员一致性计算。
-- 已有阅读知识库的本地搜索、导入、来源标记；七种迁移阅读/转换工作流。
+- 已有阅读知识库的本地搜索、导入、来源标记；七种阅读与格式转换工作流。
 - 政策主体、工具、对象和目标图谱；TF-IDF、图邻域、社区与可选稠密向量的混合检索。
 - 多跳证据路径、PageRank、社区主题、年度覆盖分析、SVG 图、GraphML/GEXF 与 Neo4j 导出。
 - 关系表导入保留方向、正负极性和立场；GTFlow 编码归并建议、确认映射和 Gioia 结构编辑。
@@ -40,7 +40,7 @@ ssresearch import-reading --root /path/to/reading-project --output private/impor
 ssresearch run --spec private/import/spec-001.json --work private/run-001 --until literature
 ```
 
-支持 `{paper, knowledge}` 和 `{paper, points}` 两类缓存。模型生成的知识点会明确标记为阅读缓存；导入文本的页码不等于原论文页码。每个导入批次与运行都有独立记录。
+支持 `{paper, knowledge}` 和 `{paper, points}` 两类缓存。来源类型区分原始文档与模型阅读缓存；缓存引用使用导入文本页码，原论文定位可在复核时补充。每个导入批次与运行都有独立记录。
 
 ## 启用逐页阅读与综述
 
@@ -51,7 +51,7 @@ ssresearch legacy-read --profile ai-policy --input /path/to/papers --output priv
 ssresearch legacy-read --profile markdown-word --input /path/to/review.md --output private/word-run
 ```
 
-可选 profile：`book`、`literature`、`ai-policy`、`foreign-policy`、`science-knowledge`、`markdown-word`、`review-word`。详见 [阅读工作流](docs/reading-workflows.md)。模型工作流只有显式提供 `--allow-network` 才会将资料发给所选服务。输出目录必须为空，已有研究成果不会被清空。
+可选 profile：`book`、`literature`、`ai-policy`、`foreign-policy`、`science-knowledge`、`markdown-word`、`review-word`。详见 [阅读工作流](docs/reading-workflows.md)。模型工作流通过 `--allow-network` 显式启用所选服务；每次使用独立的空输出目录保存成果。
 
 ## 政策图谱与证据检索
 
@@ -91,13 +91,13 @@ python tools/check_release.py .
 python tools/build_release.py --output dist
 ```
 
-发布工具只收集明确允许的源码、文档、合成样例与测试，并扫描文件名、凭据模式及本机路径。不要上传整个工作目录。GitHub Actions 会运行测试和发布检查。
+发布工具按允许清单收集源码、文档、合成样例与测试，并扫描文件名、凭据模式及本机路径。已完成 **102 项本地测试**、隔离环境安装、打包源码复测和 CLI 示例验证，记录见 [验证清单](docs/verification.json)。仓库另提供 Python 3.10 / 3.13 的 GitHub Actions 配置，远程执行结果以 Actions 页面为准。
 
 ## 模型配置
 
 离线研究与图谱词典模式无需 API key。UIE 推理使用本地训练权重；远程图谱抽取与向量化须显式开启网络和资料上传。模型服务配置通过环境变量提供，详见 [政策图谱工作流](docs/policy-graph.md)。
 
-[架构与功能状态](docs/architecture.md) · [贡献指南](CONTRIBUTING.md) · [隐私与报告问题](SECURITY.md) · [求职项目说明](PORTFOLIO.md)
+[架构与功能](docs/architecture.md) · [工程实践与演示](PORTFOLIO.md) · [版本说明](docs/release-notes.md) · [贡献指南](CONTRIBUTING.md) · [隐私与报告问题](SECURITY.md)
 
 ## License
 

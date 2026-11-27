@@ -44,6 +44,14 @@ def test_existing_generated_cache_is_not_promoted_to_verified_paper(tmp_path):
         assert source['verification']=='legacy_model_generated_cache_not_original_evidence'
         assert source['original_pdf_pages']=='unknown'
     assert all(c['page_locator']=='imported_text_page_not_original_pdf' for c in run.artifacts()['literature']['chunks'])
+    run.execute()
+    run.approve_design('test-reviewer')
+    run.execute()
+    draft=run.export().read_text()
+    assert '模型生成的阅读缓存' in draft
+    assert 'p 定位到导入文本页码' in draft
+    assert '原论文页码和论述支持情况列入逐条复核事项' in draft
+    assert run.artifacts()['write']['status']=='draft_needs_review'
     run.close()
 
 
