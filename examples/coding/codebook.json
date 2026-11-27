@@ -1,0 +1,17 @@
+{
+  "entries": [
+    {
+      "code": "信息披露",
+      "definition": "说明工具使用情况",
+      "positive_examples": [
+        "作者披露人工智能使用情况。"
+      ]
+    },
+    {
+      "code": "人工审核",
+      "definition": "人工核对材料"
+    }
+  ],
+  "second_order_themes": {},
+  "aggregate_dimensions": {}
+}

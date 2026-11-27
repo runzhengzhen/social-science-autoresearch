@@ -1,0 +1,3 @@
+{"seg_id": "synthetic-1", "initial_codes": [{"code": "信息披露", "definition": "说明工具使用情况", "evidence_span": "作者披露人工智能使用情况。"}]}
+{"seg_id": "synthetic-2", "initial_codes": [{"code": "信息 披露", "definition": "说明工具使用情况", "evidence_span": "作者公开声明使用人工智能。"}]}
+{"seg_id": "synthetic-3", "initial_codes": [{"code": "人工审核", "evidence_span": "出版社开展人工审核。"}]}

@@ -62,12 +62,24 @@ def parser():
         command.add_argument("--allow-network", action="store_true")
         command.add_argument("--allow-private-upload", action="store_true")
     query.add_argument("--local-embedding-model", help="Local snapshot path for dense query; fingerprint must match index")
+    relations = commands.add_parser("import-relations", help="Import researcher-provided CSV/TSV assertions")
+    relations.add_argument("--input", required=True)
+    relations.add_argument("--output", required=True)
+    plot = commands.add_parser("plot", help="Export SVG research figures")
+    plot.add_argument("--graph", required=True)
+    plot.add_argument("--output", required=True)
+    plot.add_argument("--top-n", type=int, default=18)
+    network = commands.add_parser("export-network", help="Export GraphML and GEXF with evidence")
+    network.add_argument("--graph", required=True)
+    network.add_argument("--output", required=True)
     return p
 
 
 def main(argv=None):
     args = parser().parse_args(argv)
     if getattr(args, "output", None):
+        if Path(args.output).is_symlink():
+            raise ValueError("Refusing symlink output")
         output = Path(args.output).expanduser().resolve()
         if output.exists() and (not output.is_dir() or any(output.iterdir())):
             raise ValueError("Output must be a new file or an empty directory")
@@ -132,6 +144,11 @@ def main(argv=None):
             cache.close()
         print(json.dumps({k: v for k, v in summary.items() if k != "top_entities"}, ensure_ascii=False, indent=2))
         return
+    if args.command == "import-relations":
+        from .relations import import_relations
+        result = import_relations(args.input, args.output)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return
     if args.command == "import-gtflow":
         result = adapt_gtflow(args.directory, args.output)
         print(json.dumps(dict(result, output=args.output), ensure_ascii=False))
@@ -162,6 +179,11 @@ def main(argv=None):
         elif args.command == "report":
             result = render_report(graph, args.output, read_json(args.query_result) if args.query_result else None)
             print(json.dumps({"output": args.output, "documents": result["documents"]}, ensure_ascii=False))
+            return
+        elif args.command in {"plot", "export-network"}:
+            from .visuals import plot_graph, export_network
+            result = plot_graph(graph, args.output, args.top_n) if args.command == "plot" else export_network(graph, args.output)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
             return
         elif args.command == "export-neo4j":
             result = export_neo4j(graph, args.output, args.apply)

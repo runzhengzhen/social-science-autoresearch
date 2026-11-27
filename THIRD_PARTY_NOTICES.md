@@ -13,3 +13,11 @@ The `policygraph` package adapts the locally authored PolicyGraphRAG workbench i
 ## Topic evaluation integration
 
 `ssresearch.topic_metrics` adapts selected diagnostics from the locally authored topic research pipeline into a dependency-free module. Domain-specific dictionaries, model results and research interpretations are excluded.
+
+## Coding curation
+
+The coding curation workflow is adapted from the local GTFlow normalization and Gioia-editing workflows. GTFlow-derived behavior retains the MIT attribution in NOTICE and LICENSES/GTFlow-MIT.txt. The public integration uses dependency-free records, explicit reviewed decisions, source hashes, preserved evidence and independent output directories; no private coding results or domain-specific merge dictionary are bundled.
+
+## Topic comparison and graph extensions
+
+Topic matching and distribution comparison adapt the local topic-research utilities. The Hungarian assignment implementation and validation are included in the integration code. Graph relation import, SVG figures and GraphML/GEXF export adapt the separately prepared local PolicyGraphRAG public modules. Neither addition bundles model weights, corpora or private results.

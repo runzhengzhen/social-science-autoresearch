@@ -3,9 +3,11 @@ Social Science AutoResearch
 Original integration and release changes: Copyright (c) 2026 AutoResearch contributors, MIT.
 
 Bundled third-party code:
-1. src/ssresearch/gtflow_saturation.py
+1. src/ssresearch/gtflow_saturation.py and GTFlow-derived curation in src/ssresearch/coding.py
    GTFlow code-novelty diagnostic, Copyright (c) 2025 zw-zhtlab.
    MIT license retained at LICENSES/GTFlow-MIT.txt and src/ssresearch/notices/GTFlow-LICENSE.txt.
+   Curation adaptations: dependency-free JSON inputs, explicit reviewed mapping, input hashes,
+   preservation of original labels/evidence, complete-edit validation and separate outputs.
    Used as an optional diagnostic in qualitative coding; not evidence of theoretical saturation.
 2. Seven migrated reading workflow modules in src/ssresearch/legacy_reading/, excluding __init__.py and runtime.py.
    Derived from the page-by-page reading project, Copyright (c) 2025 echohive.

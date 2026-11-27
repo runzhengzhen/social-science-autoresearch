@@ -50,3 +50,20 @@ ssresearch graph export-neo4j --graph private/policy-demo/graph.json --output pr
 远程抽取使用 `--llm-model`，远程向量使用 `--embedding-model`；凭据从 `POLICYGRAPH_API_KEY` 读取，服务地址可用 `POLICYGRAPH_BASE_URL` 配置。两者都必须显式传入 `--allow-network --allow-private-upload` 才会发送资料。远程稠密查询遵循相同开关。
 
 Neo4j 默认只导出 JSON 与 Cypher；实时写入需安装 `.[neo4j]`，配置 `NEO4J_URI`、`NEO4J_USER`、`NEO4J_PASSWORD`，并显式添加 `--apply --allow-network --allow-private-upload`。导入使用快照隔离和 MERGE，保留既有数据库记录。
+
+## 关系表与研究制图
+
+```bash
+ssresearch graph import-relations --input examples/policy_graph/relations.csv --output private/relations.jsonl
+ssresearch graph build --input private/relations.jsonl --output private/relation-graph --community components
+ssresearch graph plot --graph private/relation-graph/graph.json --output private/relation-figures
+ssresearch graph export-network --graph private/relation-graph/graph.json --output private/network-files
+```
+
+关系表支持 CSV/TSV，必需列为 `id,doc_id,source,source_type,target,target_type,predicate,quote`；可选 `text,title,date,polarity,stance`。两端实体须出现在连续原文引句中。合法谓词为 `USES,GOVERNS,TARGETS,AIMS_AT,ISSUED_BY,REQUIRES,PROHIBITS`；极性为 `+/-`；立场为 `A/B/N/support/oppose/neutral` 或空。自定义编码可先映射为这些列。
+
+导入生成 JSONL 与拒收记录。构建时保留实体、方向、极性、立场和证据；同一实体对的正负关系分别保存。注释变动会使相应抽取缓存失效。图结构使用 schema 2；检索仍可读取旧图。
+
+`plot` 生成四类 SVG（仅生成有数据的图）：关系网络、实体中心性、社区覆盖和年度覆盖；`--top-n 18` 控制网络节点数，可设置 2–60。网络显示最多 45 条边。共现投影用于中心性和社区，提供的方向与立场单独保留。SVG 使用系统字体，支持后续矢量编辑。
+
+`export-network` 生成 `network.graphml` 和 `network.gexf`，供 Gephi 等工具导入。两种格式保留混合有向/无向边、极性、立场及 JSON 证据；GraphML 还包括节点类型与 PageRank。Neo4j 离线 payload 同步保留关系标签。

@@ -2,7 +2,7 @@
 
 一个本地优先、可恢复、可追溯的社会科学研究工作台。把研究问题、文献整理、研究设计、分析与写作草稿串成可检查的流程，并接入逐页阅读和跨论文综述工具。
 
-当前版本 **0.4.0**。离线核心只依赖 Python 3.10+；支持研究流水线、文献阅读和政策图谱分析。
+当前版本 **0.5.0**。离线核心只依赖 Python 3.10+；支持研究流水线、文献阅读和政策图谱分析。
 
 ## 快速开始
 
@@ -26,8 +26,9 @@ ssresearch export --spec examples/demo/spec.json --work private/demo
 - 描述统计、bootstrap 区间、关键词辅助编码与编码员一致性计算。
 - 已有阅读知识库的本地搜索、导入、来源标记；七种迁移阅读/转换工作流。
 - 政策主体、工具、对象和目标图谱；TF-IDF、图邻域、社区与可选稠密向量的混合检索。
-- 多跳证据路径、PageRank、社区主题、年度覆盖分析与 Neo4j 导出。
-- 主题实验评估：主题词多样性、规模 Gini、排名 RBO、Pareto 前沿与参数方案筛选。
+- 多跳证据路径、PageRank、社区主题、年度覆盖分析、SVG 图、GraphML/GEXF 与 Neo4j 导出。
+- 关系表导入保留方向、正负极性和立场；GTFlow 编码归并建议、确认映射和 Gioia 结构编辑。
+- 主题实验评估：多样性、Gini、RBO、Pareto 筛选、主题一一匹配、ARI/NMI 与概率分布比较。
 - UIE 数据准备、评测和鉴权 Flask 服务入口；离线迭代建议、版本门禁和回滚。
 
 ## 使用自己的阅读资料
@@ -61,12 +62,23 @@ ssresearch graph path --graph private/policy-demo/graph.json --source 教育部 
 ssresearch graph analyze --graph private/policy-demo/graph.json --kind evolution
 ```
 
-构建后可直接打开 `private/policy-demo/report.html` 查看实体、社区及原文引用。已有阅读知识库可以通过 `reading-to-graph` 导出后进入同一图谱流程。详见 [输入格式、检索方法和模型选项](docs/policy-graph.md)。
+关系表与研究制图示例见 [图谱扩展](docs/policy-graph.md#关系表与研究制图)。构建后可直接打开 `private/policy-demo/report.html` 查看实体、社区及原文引用。已有阅读知识库可以通过 `reading-to-graph` 导出后进入同一图谱流程。详见 [输入格式、检索方法和模型选项](docs/policy-graph.md)。
+
+## 编码整理与 Gioia 对齐
+
+```bash
+ssresearch coding suggest --input examples/coding/open_codes.jsonl --output private/code-suggestions.json
+ssresearch coding apply --input examples/coding/open_codes.jsonl --mapping examples/coding/reviewed_mapping.json --reviewer researcher --output private/normalized-codes
+ssresearch coding align --codebook examples/coding/codebook.json --edits examples/coding/alignment.json --reviewer researcher --output private/aligned-codebook
+```
+
+建议与应用分开执行。确认映射绑定输入哈希，输出保留原编码、证据、修改记录及前后新码诊断。详见 [编码整理](docs/coding-curation.md)。
 
 ## 比较主题模型实验
 
 ```bash
 ssresearch score-topics examples/topic_evaluation/metrics.json --output private/topic-scores.json
+ssresearch compare-topics --left examples/topic_evaluation/left.json --right examples/topic_evaluation/right.json --output private/topic-comparison.json
 ```
 
 输入主题词、主题规模、排名或候选实验指标，输出多样性、分布集中程度、排名一致性，以及多目标非支配方案与推荐方案。示例指标均为合成值，字段和方法见 [主题实验评估](docs/topic-evaluation.md)。

@@ -24,6 +24,7 @@ def parser():
         if command=="review":
             s.add_argument("--reviewer",required=True)
     sub.add_parser("skills")
+    sub.add_parser("coding", help="Offline code grouping and Gioia alignment; use coding --help")
     sub.add_parser("graph", help="Policy graph, evidence retrieval and analysis; use graph --help")
     s=sub.add_parser("ingest"); s.add_argument("path",type=Path); s.add_argument("--output",type=Path,required=True)
     s=sub.add_parser("search"); s.add_argument("query"); s.add_argument("--allow-network",action="store_true"); s.add_argument("--output",type=Path,required=True)
@@ -39,6 +40,7 @@ def parser():
     s=sub.add_parser("legacy-read");s.add_argument("--profile",required=True);s.add_argument("--input",type=Path,required=True);s.add_argument("--output",type=Path,required=True);s.add_argument("--allow-network",action="store_true");s.add_argument("--model");s.add_argument("--base-url")
     s=sub.add_parser("search-reading");s.add_argument("query");s.add_argument("--root",type=Path,required=True);s.add_argument("--limit",type=int,default=10)
     s=sub.add_parser("import-reading");s.add_argument("--root",type=Path,required=True);s.add_argument("--output",type=Path,required=True);s.add_argument("--question",required=True);s.add_argument("--batch-size",type=int,default=80)
+    s=sub.add_parser("compare-topics");s.add_argument("--left",type=Path,required=True);s.add_argument("--right",type=Path,required=True);s.add_argument("--output",type=Path,required=True)
     s=sub.add_parser("score-topics");s.add_argument("input",type=Path);s.add_argument("--output",type=Path,required=True)
     s=sub.add_parser("reading-to-graph");s.add_argument("--root",type=Path,required=True);s.add_argument("--output",type=Path,required=True)
     s=sub.add_parser("model-draft"); s.add_argument("--spec",type=Path,required=True); s.add_argument("--work",type=Path,required=True); s.add_argument("--base-url",required=True); s.add_argument("--model",required=True); s.add_argument("--allow-network",action="store_true"); s.add_argument("--allow-private-upload",action="store_true"); s.add_argument("--output",type=Path,required=True)
@@ -51,8 +53,11 @@ def read_json(path):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] == "graph":
-        from policygraph.cli import main as graph_main
+    if argv and argv[0] in {"graph", "coding"}:
+        if argv[0] == "graph":
+            from policygraph.cli import main as graph_main
+        else:
+            from .coding import main as graph_main
         try:
             graph_main(argv[1:])
             return 0
@@ -133,6 +138,12 @@ def main(argv=None):
         elif args.command=="unpack":
             from .assets import materialize
             result=materialize(args.database,args.project_id,args.output)
+        elif args.command=="compare-topics":
+            from .topic_compare import compare_runs
+            if args.output.exists() or args.output.is_symlink():
+                raise ResearchError("Use a new output file")
+            result=compare_runs(read_json(args.left),read_json(args.right))
+            atomic_write(args.output,canonical(result))
         elif args.command=="score-topics":
             from .topic_metrics import evaluate
             if args.output.exists():

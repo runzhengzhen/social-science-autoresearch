@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "isolated_install": true,
   "core_stages": 10,
   "reading_variants_packaged": 7,
@@ -7,7 +7,7 @@
   "network_gate": true,
   "required_licenses_packaged": true,
   "live_external_services_tested": false,
-  "tests_passed": 79,
+  "tests_passed": 102,
   "tests_failed": 0,
   "test_runtime": "Python 3.13",
   "test_scope": "Engineering tests, synthetic workflows, graph evidence and retrieval, topic metrics, migrated boundaries and release privacy gates",
@@ -23,6 +23,13 @@
     "graph_build_query_report",
     "graph_path_evolution",
     "offline_neo4j_export",
-    "topic_scores"
-  ]
+    "topic_scores",
+    "topic_comparison",
+    "coding_review_and_alignment",
+    "svg_graphml_gexf"
+  ],
+  "topic_run_comparison": true,
+  "coding_curation": true,
+  "graph_relation_import": true,
+  "graph_svg_and_network_export": true
 }

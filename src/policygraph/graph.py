@@ -89,10 +89,11 @@ def build_graph(documents, chunks, cache, aliases=None, lexicon=None, client=Non
     resolution_log, rejected = [], []
     coding_audit = {"accepted_mentions": 0, "unmatched_or_missing_quote": 0}
 
-    def add_edge(source, target, predicate, chunk, evidence, method):
-        identity = "r_" + digest([source, target, predicate])[:24]
+    def add_edge(source, target, predicate, chunk, evidence, method, polarity='+', stance=''):
+        identity = "r_" + digest([source, target, predicate, polarity, stance])[:24]
         edge = edges.setdefault(identity, {"id": identity, "source": source, "target": target,
-                                          "predicate": predicate, "evidence": []})
+                                          "predicate": predicate, "directed": predicate != 'CO_OCCURS_IN_CHUNK',
+                                          "polarity": polarity, "stance": stance, "evidence": []})
         item = {"chunk_id": chunk["id"], "doc_id": chunk["doc_id"], "quote": evidence, "method": method}
         if item not in edge["evidence"]:
             edge["evidence"].append(item)
@@ -143,7 +144,8 @@ def build_graph(documents, chunks, cache, aliases=None, lexicon=None, client=Non
             source, target = relation["source"], relation["target"]
             a = names_to_id[(source["name"], source["type"])]
             b = names_to_id[(target["name"], target["type"])]
-            add_edge(a, b, relation["predicate"], chunk, relation["quote"], "llm_literal_evidence")
+            add_edge(a, b, relation["predicate"], chunk, relation["quote"], relation.get('method', 'llm_literal_evidence'),
+                     relation.get('polarity', '+'), relation.get('stance', ''))
     ranking = pagerank(adjacency)
     groups, used_algorithm = communities(adjacency, algorithm)
     for entity_id, entity in entities.items():
@@ -167,7 +169,7 @@ def build_graph(documents, chunks, cache, aliases=None, lexicon=None, client=Non
                           "chunk_ids": refs, "doc_ids": doc_ids, "summary": summary,
                           "method": "extractive", "signature": signature})
     unique_resolutions = {digest(row): row for row in resolution_log}
-    return {"schema_version": 1, "documents": documents, "chunks": chunks, "entities": list(entities.values()),
+    return {"schema_version": 2, "documents": documents, "chunks": chunks, "entities": list(entities.values()),
             "edges": list(edges.values()), "communities": summaries,
             "community_algorithm": used_algorithm, "projection": "undirected_weighted_chunk_cooccurrence",
             "resolution_log": list(unique_resolutions.values()), "rejected_extractions": rejected,

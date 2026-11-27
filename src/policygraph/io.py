@@ -75,7 +75,8 @@ def load_corpus(path, namespace=None):
                       "source_line": row.get("source_line"),
                       "source_file": row.get("source_file", path.name),
                       "codes": row.get("codes", []), "provenance": row.get("provenance", "input_text"),
-                      "source_sha256": row.get("source_sha256")})
+                      "source_sha256": row.get("source_sha256"),
+                      "entities": row.get("entities", []), "relations": row.get("relations", [])})
     if not units:
         raise ValueError("No policy text found")
     return list(documents.values()), units

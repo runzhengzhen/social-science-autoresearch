@@ -135,16 +135,21 @@ def validate_extraction(raw, text):
         if relation.get("predicate") not in PREDICATES or any(e not in supported for e in ends) or not isinstance(quote, str) or not quote or quote not in text or any(e[0] not in quote for e in ends):
             rejected.append({"reason": "relation_without_supported_endpoints_or_evidence"})
             continue
+        if relation.get('polarity', '+') not in {'+', '-'} or relation.get('stance', '') not in {'', 'A', 'B', 'N', 'support', 'oppose', 'neutral'}:
+            rejected.append({'reason': 'invalid_relation_polarity_or_stance'})
+            continue
         relations.append(relation)
     return {"entities": entities, "relations": relations, "rejected": rejected}
 
 
 def extract_chunk(chunk, cache, lexicon=None, client=None):
     lexicon = lexicon or LEXICON
-    key = digest(["extract-v1", chunk["text"], lexicon, client.identity if client else "local"])
+    key = digest(["extract-v2", chunk["text"], lexicon, chunk.get("entities", []), chunk.get("relations", []), client.identity if client else "local"])
     result = cache.get(key)
     if result is None:
         raw = rule_extract(chunk["text"], lexicon)
+        raw['entities'].extend(dict(e, method='provided_annotation') for e in chunk.get('entities', []))
+        raw['relations'].extend(dict(r, method='provided_annotation') for r in chunk.get('relations', []))
         if client:
             model_result = client.extract(chunk["text"])
             raw["entities"].extend(dict(e, method="llm") for e in model_result.get("entities", []))
