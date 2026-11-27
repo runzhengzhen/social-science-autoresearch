@@ -1,0 +1,21 @@
+name: tests-and-release-check
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '${{ matrix.python }}'
+      - run: python -m pip install -e '.[test,api,pdf]'
+      - run: python -m pytest -q
+      - run: python tools/check_release.py .
+      - run: python tools/build_release.py --output dist

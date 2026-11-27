@@ -1,0 +1,70 @@
+# Social Science AutoResearch
+
+一个本地优先、可恢复、可追溯的社会科学研究工作台。把研究问题、文献整理、研究设计、分析与写作草稿串成可检查的流程，并接入逐页阅读和跨论文综述工具。
+
+当前版本 **0.3.0**。离线核心只依赖 Python 3.10+；这是可运行的研究工程原型，真实结论仍需研究者核验。
+
+## 快速开始
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[test,api,pdf]'
+ssresearch run --spec examples/demo/spec.json --work private/demo
+ssresearch review --spec examples/demo/spec.json --work private/demo --reviewer researcher
+ssresearch run --spec examples/demo/spec.json --work private/demo
+ssresearch export --spec examples/demo/spec.json --work private/demo
+```
+
+示例数据完全合成。也可在仓库根目录以 `PYTHONPATH=src python -m ssresearch` 运行离线核心，无需安装依赖。Windows 使用 `.venv\Scripts\activate` 激活环境。
+
+## 可以做什么
+
+- 十个分层 Research Skills：研究问题、文献证据、理论、设计、资料、定量、定性、混合研究、写作与评估。
+- 事务化检查点、输入与代码版本检测、事件链校验、断点续跑和设计审阅。
+- TXT、Markdown、DOCX、部分 WPS 与带文本层的 PDF 导入；保留哈希与文本位置。
+- 描述统计、bootstrap 区间、关键词辅助编码与编码员一致性计算。
+- 已有阅读知识库的本地搜索、导入、来源标记；七种迁移阅读/转换工作流。
+- UIE 数据准备、评测和鉴权 Flask 服务入口；离线迭代建议、版本门禁和回滚。
+
+## 使用自己的阅读资料
+
+```bash
+ssresearch reading-assets --root /path/to/reading-project
+ssresearch search-reading "人工智能" --root /path/to/reading-project
+ssresearch import-reading --root /path/to/reading-project --output private/import --question "这些文献讨论了哪些研究问题？"
+ssresearch run --spec private/import/spec-001.json --work private/run-001 --until literature
+```
+
+支持 `{paper, knowledge}` 和 `{paper, points}` 两类缓存。模型生成的知识点会明确标记为阅读缓存；导入文本的页码不等于原论文页码。每个导入批次与运行都有独立记录。
+
+## 启用逐页阅读与综述
+
+```bash
+python -m pip install -e '.[legacy-reading]'
+# 先在环境中配置相应服务的 API key，不要写进脚本或提交到仓库。
+ssresearch legacy-read --profile ai-policy --input /path/to/papers --output private/policy-run --model your-model --allow-network
+ssresearch legacy-read --profile markdown-word --input /path/to/review.md --output private/word-run
+```
+
+可选 profile：`book`、`literature`、`ai-policy`、`foreign-policy`、`science-knowledge`、`markdown-word`、`review-word`。详见 [阅读工作流](docs/reading-workflows.md)。模型工作流只有显式提供 `--allow-network` 才会将资料发给所选服务。输出目录必须为空，已有研究成果不会被清空。
+
+## 运行检查
+
+```bash
+python -m pytest -q
+python tools/check_release.py .
+python tools/build_release.py --output dist
+```
+
+发布工具只收集明确允许的源码、文档、合成样例与测试，并扫描文件名、凭据模式及本机路径。不要上传整个工作目录。GitHub Actions 会运行测试和发布检查。
+
+## 能力边界
+
+默认写作输出为工作草稿；关键词编码不替代扎根理论分析；哈希与引用定位不证明论文内容为真；UIE 需要自行提供经过验证的训练权重。本项目没有宣称 F1 96%+、无人监督完成科研、生产部署或长期可靠性已经得到证实。
+
+[架构与功能状态](docs/architecture.md) · [贡献指南](CONTRIBUTING.md) · [隐私与报告问题](SECURITY.md) · [求职项目说明](PORTFOLIO.md)
+
+## License
+
+MIT。必要的第三方版权与许可集中保留于 [NOTICE](NOTICE) 和 [LICENSES](LICENSES)，各组件的许可边界见 [来源说明](THIRD_PARTY_NOTICES.md)。

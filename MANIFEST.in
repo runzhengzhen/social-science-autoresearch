@@ -1,0 +1,11 @@
+include LICENSE NOTICE README.md THIRD_PARTY_NOTICES.md CONTRIBUTING.md SECURITY.md PORTFOLIO.md
+include .env.example .gitignore .gitattributes requirements-verified.txt 启动演示.command
+recursive-include .github *.yml
+recursive-include LICENSES *.txt
+recursive-include docs *.md *.json
+recursive-include examples *.json *.txt *.csv
+recursive-include tools *.py
+recursive-include tests *.py
+recursive-include src/ssresearch/skills *.md *.json
+recursive-include src/ssresearch/notices *.txt
+global-exclude *.pyc

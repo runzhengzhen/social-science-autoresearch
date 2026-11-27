@@ -1,0 +1,11 @@
+{
+  "question": "数字阅读中的便利性与读者信任如何共同影响使用体验？",
+  "scope": "纯合成材料的本地工作流演示，不代表实证研究",
+  "synthetic": true,
+  "sources": [
+    {"id": "synthetic-a", "title": "合成访谈片段 A", "path": "interview-a.txt"},
+    {"id": "synthetic-b", "title": "合成访谈片段 B", "path": "interview-b.txt"}
+  ],
+  "dataset": {"path": "survey.csv", "numeric_columns": ["convenience", "trust"]},
+  "codebook": {"便利性": ["方便", "便利"], "信任": ["信任", "可信"], "核验成本": ["核对", "核验"]}
+}

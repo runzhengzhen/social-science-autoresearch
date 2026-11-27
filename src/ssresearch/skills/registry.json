@@ -1,0 +1,85 @@
+{
+  "version": "1.0",
+  "skills": [
+    {
+      "name": "ss-research-question",
+      "stage": "question",
+      "layer": "foundation",
+      "version": "1.0",
+      "inputs": "question, scope",
+      "outputs": "question, researcher_decisions_required"
+    },
+    {
+      "name": "ss-literature-evidence",
+      "stage": "literature",
+      "layer": "foundation",
+      "version": "1.0",
+      "inputs": "local sources or explicit public metadata query",
+      "outputs": "sources, chunks, search_log"
+    },
+    {
+      "name": "ss-theory-building",
+      "stage": "theory",
+      "layer": "method",
+      "version": "1.0",
+      "inputs": "research question, evidence, codebook",
+      "outputs": "constructs, candidate propositions, causal_claims_supported"
+    },
+    {
+      "name": "ss-research-design",
+      "stage": "design",
+      "layer": "method",
+      "version": "1.0",
+      "inputs": "question, theory, evidence inventory",
+      "outputs": "design, analysis_plan, ethics, review record"
+    },
+    {
+      "name": "ss-data-collection",
+      "stage": "collect",
+      "layer": "execution",
+      "version": "1.0",
+      "inputs": "approved design and declared source paths",
+      "outputs": "collection manifest and evidence hashes"
+    },
+    {
+      "name": "ss-quantitative-analysis",
+      "stage": "quantitative",
+      "layer": "execution",
+      "version": "1.0",
+      "inputs": "CSV and declared numeric columns",
+      "outputs": "summary statistics, missing counts, seed, assumptions"
+    },
+    {
+      "name": "ss-qualitative-coding",
+      "stage": "qualitative",
+      "layer": "execution",
+      "version": "1.0",
+      "inputs": "evidence chunks and deductive codebook",
+      "outputs": "candidate codes, uncoded chunks, novelty diagnostics"
+    },
+    {
+      "name": "ss-mixed-methods",
+      "stage": "mixed",
+      "layer": "execution",
+      "version": "1.0",
+      "inputs": "quantitative and qualitative outputs",
+      "outputs": "joint display and unit-link status"
+    },
+    {
+      "name": "ss-academic-writing",
+      "stage": "write",
+      "layer": "delivery",
+      "version": "1.0",
+      "inputs": "question, design, evidence, computed outputs",
+      "outputs": "working draft, cited claims, limitations"
+    },
+    {
+      "name": "ss-research-evaluation",
+      "stage": "evaluate",
+      "layer": "delivery",
+      "version": "1.0",
+      "inputs": "run artifacts, frozen cases, optional model judge",
+      "outputs": "contract checks, human review requirements, benchmark limitations"
+    }
+  ]
+}
