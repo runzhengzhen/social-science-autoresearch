@@ -1,5 +1,5 @@
 {
-  "version": "0.5.1",
+  "version": "0.6.0",
   "isolated_install": true,
   "core_stages": 10,
   "reading_variants_packaged": 7,
@@ -7,7 +7,7 @@
   "network_gate": true,
   "required_licenses_packaged": true,
   "live_external_services_tested": false,
-  "tests_passed": 102,
+  "tests_passed": 143,
   "tests_failed": 0,
   "test_runtime": "Python 3.13",
   "test_scope": "Engineering tests, synthetic workflows, graph evidence and retrieval, topic metrics, migrated boundaries and release privacy gates",
@@ -26,10 +26,15 @@
     "topic_scores",
     "topic_comparison",
     "coding_review_and_alignment",
-    "svg_graphml_gexf"
+    "svg_graphml_gexf",
+    "source_manifest_snapshot_verify",
+    "native_word_footnotes"
   ],
   "topic_run_comparison": true,
   "coding_curation": true,
   "graph_relation_import": true,
-  "graph_svg_and_network_export": true
+  "graph_svg_and_network_export": true,
+  "source_manifest_verification": true,
+  "native_word_footnotes": true,
+  "regression_cases": "output preservation, hierarchical consistency, malformed document and topic input, extreme numeric stability"
 }

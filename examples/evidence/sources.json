@@ -1,0 +1,7 @@
+{
+  "sources": [
+    {"id": "interview-a", "path": "demo/interview-a.txt", "title": "Synthetic interview A", "kind": "synthetic_interview"},
+    {"id": "interview-b", "path": "demo/interview-b.txt", "title": "Synthetic interview B", "kind": "synthetic_interview"},
+    {"id": "survey", "path": "demo/survey.csv", "title": "Synthetic survey", "kind": "synthetic_survey"}
+  ]
+}

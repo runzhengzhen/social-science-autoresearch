@@ -29,10 +29,10 @@ def read_document(path: Path) -> dict:
         except ImportError as e:
             raise ResearchError("Install the pdf extra for PDF ingestion") from e
         reader = PdfReader(path)
-        if len(reader.pages) > 500:
-            raise ResearchError("PDF exceeds 500 pages")
         if reader.is_encrypted:
             raise ResearchError("Encrypted PDF requires a user-provided readable copy")
+        if len(reader.pages) > 500:
+            raise ResearchError("PDF exceeds 500 pages")
         pages = [p.extract_text() or "" for p in reader.pages]
     elif suffix in {".docx", ".wps"}:
         if not zipfile.is_zipfile(path):
@@ -47,7 +47,10 @@ def read_document(path: Path) -> dict:
             xml = z.read(info)
             if b"<!DOCTYPE" in xml or b"<!ENTITY" in xml:
                 raise ResearchError("XML entity declarations are not accepted")
-            root = ET.fromstring(xml)
+            try:
+                root = ET.fromstring(xml)
+            except ET.ParseError as exc:
+                raise ResearchError("Invalid Word document XML") from exc
             ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
             pages = ["\n".join("".join(t.text or "" for t in p.findall(".//w:t", ns)) for p in root.findall(".//w:p", ns))]
     else:

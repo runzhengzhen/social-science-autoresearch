@@ -88,6 +88,8 @@ def apply_mapping(rows, mapping):
 
 def align_codebook(codebook, edits):
     """Apply complete reviewed Gioia rows without dropping omitted entries."""
+    if not isinstance(codebook, dict):
+        raise ValueError("Codebook must be an object")
     entries = codebook.get("entries")
     if not isinstance(entries, list) or any(not isinstance(e, dict) or not isinstance(e.get("code"), str) or not e["code"] for e in entries):
         raise ValueError("Codebook entries require code labels")
@@ -95,11 +97,11 @@ def align_codebook(codebook, edits):
     if len(originals) != len(entries) or not isinstance(edits, list):
         raise ValueError("Duplicate codebook entries or invalid edits")
     old = [e.get("old_code") for e in edits if isinstance(e, dict)]
-    if len(old) != len(edits) or len(set(old)) != len(old) or set(old) != set(originals):
+    if len(old) != len(edits) or any(not isinstance(name, str) for name in old) or len(set(old)) != len(old) or set(old) != set(originals):
         raise ValueError("Edits must include every original code exactly once")
     output = deepcopy(codebook)
     output.update(entries=[], second_order_themes={}, aggregate_dimensions={})
-    used = set()
+    used, theme_dimensions = set(), {}
     for row in edits:
         name = row.get("code", row["old_code"])
         theme, dimension = row.get("second_order_theme", ""), row.get("aggregate_dimension", "")
@@ -107,6 +109,13 @@ def align_codebook(codebook, edits):
             raise ValueError("Edited code labels must be nonempty and unique")
         if not isinstance(theme, str) or not isinstance(dimension, str) or (dimension and not theme):
             raise ValueError("A dimension needs a second-order theme")
+        theme, dimension = theme.strip(), dimension.strip()
+        if dimension and not theme:
+            raise ValueError("A dimension needs a nonempty second-order theme")
+        if theme and theme in theme_dimensions and theme_dimensions[theme] != dimension:
+            raise ValueError("Each second-order theme must have one consistent aggregate dimension")
+        if theme:
+            theme_dimensions[theme] = dimension
         used.add(name)
         entry = deepcopy(originals[row["old_code"]])
         entry["code"] = name

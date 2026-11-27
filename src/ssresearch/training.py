@@ -6,10 +6,13 @@ import json
 from pathlib import Path
 import random
 
-from .safety import ResearchError, atomic_write, canonical, digest, file_hash, private_directory
+from .safety import ResearchError, canonical, digest, file_hash, private_directory, reject_symlink_path, write_new_file
 
 
 def prepare_doccano(path: Path, output: Path, seed=42) -> dict:
+    reject_symlink_path(output)
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        raise ResearchError("Use a new or empty training output directory")
     if path.stat().st_size>20_000_000:
         raise ResearchError("Annotation file exceeds 20 MB")
     groups = defaultdict(list)
@@ -53,7 +56,7 @@ def prepare_doccano(path: Path, output: Path, seed=42) -> dict:
     manifest={"seed":seed,"source_sha256":file_hash(path),"split_unit":"sha256 of canonical JSON string of original document text", "splits":{},"warnings":["Entity/relation F1 must be evaluated separately", "Add reviewed negative prompts before production training", "Identical subject text within one document may require disambiguation"]}
     for split,ids in splits.items():
         rows=[r for key in ids for r in groups[key]]
-        atomic_write(output/(split+".txt"),"".join(canonical(r)+"\n" for r in rows))
+        write_new_file(output/(split+".txt"),"".join(canonical(r)+"\n" for r in rows))
         manifest["splits"][split]={"document_hashes":ids,"documents":len(ids),"prompt_examples":len(rows)}
-    atomic_write(output/"manifest.json",canonical(manifest))
+    write_new_file(output/"manifest.json",canonical(manifest))
     return manifest

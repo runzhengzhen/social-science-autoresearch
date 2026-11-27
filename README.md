@@ -2,7 +2,7 @@
 
 一个本地优先、可恢复、可追溯的社会科学研究工作台。把研究问题、文献整理、研究设计、分析与写作草稿串成可检查的流程，并接入逐页阅读和跨论文综述工具。
 
-当前版本 **0.5.1**。离线核心只依赖 Python 3.10+；支持研究流水线、文献阅读、政策图谱、编码整理与主题实验比较。
+当前版本 **0.6.0**。离线核心只依赖 Python 3.10+；支持研究流水线、文献阅读、政策图谱、编码整理、主题实验比较、来源核验与 Word 脚注。
 
 ## 快速开始
 
@@ -29,6 +29,7 @@ ssresearch export --spec examples/demo/spec.json --work private/demo
 - 多跳证据路径、PageRank、社区主题、年度覆盖分析、SVG 图、GraphML/GEXF 与 Neo4j 导出。
 - 关系表导入保留方向、正负极性和立场；GTFlow 编码归并建议、确认映射和 Gioia 结构编辑。
 - 主题实验评估：多样性、Gini、RBO、Pareto 筛选、主题一一匹配、ARI/NMI 与概率分布比较。
+- 为已声明资料生成 SHA-256 来源清单，复查变更和缺失；将显式引用标记转为 Word 原生脚注。
 - UIE 数据准备、评测和鉴权 Flask 服务入口；离线迭代建议、版本门禁和回滚。
 
 ## 使用自己的阅读资料
@@ -83,6 +84,17 @@ ssresearch compare-topics --left examples/topic_evaluation/left.json --right exa
 
 输入主题词、主题规模、排名或候选实验指标，输出多样性、分布集中程度、排名一致性，以及多目标非支配方案与推荐方案。示例指标均为合成值，字段和方法见 [主题实验评估](docs/topic-evaluation.md)。
 
+## 核验资料与生成 Word 脚注
+
+```bash
+ssresearch evidence snapshot --input examples/evidence/sources.json --root examples --output private/source-manifest.json
+ssresearch evidence verify --manifest private/source-manifest.json --root examples --output private/source-check.json
+python examples/docx/make_demo.py --output private/footnote-input.docx
+ssresearch docx footnotes --input private/footnote-input.docx --notes examples/docx/notes.json --output private/footnote-output.docx
+```
+
+来源清单记录相对路径、字节数和哈希；脚注工具读取提供的注释文本，保留已有脚注和文档内容。两者均离线运行，输出使用新文件。详见 [来源核验与 Word 脚注](docs/evidence-and-docx.md)。
+
 ## 运行检查
 
 ```bash
@@ -91,7 +103,7 @@ python tools/check_release.py .
 python tools/build_release.py --output dist
 ```
 
-发布工具按允许清单收集源码、文档、合成样例与测试，并扫描文件名、凭据模式及本机路径。已完成 **102 项本地测试**、隔离环境安装、打包源码复测和 CLI 示例验证，记录见 [验证清单](docs/verification.json)。仓库另提供 Python 3.10 / 3.13 的 GitHub Actions 配置，远程执行结果以 Actions 页面为准。
+发布工具按允许清单收集源码、文档、合成样例与测试，并扫描文件名、凭据模式及本机路径。已完成 **143 项本地测试**、隔离环境安装、打包源码复测和 CLI 示例验证，记录见 [验证清单](docs/verification.json)。仓库另提供 Python 3.10 / 3.13 的 GitHub Actions 配置，远程执行结果以 Actions 页面为准。
 
 ## 模型配置
 

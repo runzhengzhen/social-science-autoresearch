@@ -25,6 +25,8 @@ def parser():
             s.add_argument("--reviewer",required=True)
     sub.add_parser("skills")
     sub.add_parser("coding", help="Offline code grouping and Gioia alignment; use coding --help")
+    sub.add_parser("evidence", help="Source manifests and change checks; use evidence --help")
+    sub.add_parser("docx", help="Native Word footnotes; use docx --help")
     sub.add_parser("graph", help="Policy graph, evidence retrieval and analysis; use graph --help")
     s=sub.add_parser("ingest"); s.add_argument("path",type=Path); s.add_argument("--output",type=Path,required=True)
     s=sub.add_parser("search"); s.add_argument("query"); s.add_argument("--allow-network",action="store_true"); s.add_argument("--output",type=Path,required=True)
@@ -53,14 +55,17 @@ def read_json(path):
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] in {"graph", "coding"}:
+    if argv and argv[0] in {"graph", "coding", "evidence", "docx"}:
         if argv[0] == "graph":
             from policygraph.cli import main as graph_main
-        else:
+        elif argv[0] == "coding":
             from .coding import main as graph_main
+        elif argv[0] == "evidence":
+            from .evidence import main as graph_main
+        else:
+            from .docx_notes import main as graph_main
         try:
-            graph_main(argv[1:])
-            return 0
+            return graph_main(argv[1:]) or 0
         except (OSError, ValueError, KeyError, RuntimeError) as exc:
             from .safety import redact
             print(f"Error: {redact(str(exc))}", file=sys.stderr)

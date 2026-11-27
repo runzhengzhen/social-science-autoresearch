@@ -52,6 +52,33 @@ def atomic_write(path: Path, content: str):
             os.unlink(tmp)
 
 
+def reject_symlink_path(path: Path):
+    """Reject links in a path before reading evidence or creating new outputs."""
+    path = Path(path).absolute()
+    if any(part.is_symlink() for part in (path, *path.parents)):
+        raise ResearchError("Symlink paths are not accepted")
+
+
+def write_new_file(path: Path, content: str | bytes):
+    """Publish a complete file atomically, without replacing any existing file."""
+    path = Path(path)
+    reject_symlink_path(path)
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=".write-")
+    try:
+        with os.fdopen(fd, "wb") as handle:
+            handle.write(content.encode("utf-8") if isinstance(content, str) else content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        try:
+            os.link(tmp, path)
+        except FileExistsError as exc:
+            raise ResearchError("Use a new output file") from exc
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
 PATTERNS = {
     "key": re.compile(r"sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|AKIA[A-Z0-9]{16}|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "email": re.compile(r"(?<![\w.-])[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}"),

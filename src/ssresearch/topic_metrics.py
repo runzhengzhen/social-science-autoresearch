@@ -17,9 +17,13 @@ def topic_diversity(topics, top_n=10):
 
 
 def gini(values):
+    if not isinstance(values, (list, tuple)):
+        raise ValueError("Topic sizes must be an array")
     array = sorted(float(value) for value in values)
     if any(not math.isfinite(value) or value < 0 for value in array):
         raise ValueError("Topic sizes must be finite and nonnegative")
+    scale = max(array, default=0.0)
+    array = [value / scale for value in array] if scale else array
     total = sum(array)
     return sum((2 * index - len(array) - 1) * value for index, value in enumerate(array, 1)) / (len(array) * total) if total else 0.0
 
@@ -33,17 +37,24 @@ def rbo(left, right, persistence=0.9):
     depth = max(len(left), len(right))
     if not depth:
         return 0.0
-    score = 0.0
-    overlap = 0
+    score, overlap = 0.0, 0
+    seen_left, seen_right = set(), set()
     for rank in range(1, depth + 1):
-        overlap = len(set(left[:rank]) & set(right[:rank]))
+        if rank <= len(left):
+            item = left[rank - 1]
+            seen_left.add(item)
+            overlap += item in seen_right
+        if rank <= len(right):
+            item = right[rank - 1]
+            seen_right.add(item)
+            overlap += item in seen_left
         score += overlap / rank * persistence ** (rank - 1)
     return (1 - persistence) * score + overlap / depth * persistence ** depth
 
 
 def select_candidates(rows, objectives):
     """Return the Pareto frontier and equally weighted normalized ideal choice."""
-    if not rows or not objectives:
+    if not isinstance(rows, list) or not rows or any(not isinstance(row, dict) for row in rows) or not isinstance(objectives, dict) or not objectives:
         raise ValueError("Provide candidates and at least one objective")
     for name, direction in objectives.items():
         if direction not in {"maximize", "minimize"}:
@@ -60,7 +71,12 @@ def select_candidates(rows, objectives):
         for name, direction in objectives.items():
             low, high = bounds[name]
             value = float(row[name])
-            normalized = 1.0 if low == high else ((value - low) / (high - low) if direction == "maximize" else (high - value) / (high - low))
+            if low == high:
+                normalized = 1.0
+            else:
+                scale = max(abs(low), abs(high))
+                lo, hi, val = low / scale, high / scale, value / scale
+                normalized = (val - lo) / (hi - lo) if direction == "maximize" else (hi - val) / (hi - lo)
             squared += (1 - normalized) ** 2
         return squared
     return {"pareto_frontier": frontier, "selected": min(frontier, key=distance),
@@ -68,6 +84,8 @@ def select_candidates(rows, objectives):
 
 
 def evaluate(data):
+    if not isinstance(data, dict):
+        raise ValueError("Topic metrics input must be an object")
     result = {"topic_diversity": topic_diversity(data.get("topics", []), data.get("top_n", 10))}
     if "topic_sizes" in data:
         result["topic_size_gini"] = gini(data["topic_sizes"])

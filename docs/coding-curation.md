@@ -30,6 +30,6 @@ ssresearch coding align --codebook examples/coding/codebook.json --edits example
 
 代码本含 `entries`，每个条目有唯一 `code`，可带 `definition,aliases,positive_examples` 等字段。编辑文件包含绑定代码本的 `input_sha256` 与 `rows`；每行包括 `old_code,code,second_order_theme,aggregate_dimension`，可选 `definition`。
 
-每个原编码必须在编辑行中恰好出现一次，新编码名必须唯一；没有完整覆盖或发生冲突会停止。每行将一个编码放入一个二阶主题和一个聚合维度；这属于单主归属编辑视图。原字段和示例保留，重建主题/维度映射。多重归属的代码本应先明确本次编辑的主归属再使用该视图。
+每个原编码必须在编辑行中恰好出现一次，新编码名必须唯一；没有完整覆盖或发生冲突会停止。每行将一个编码放入一个二阶主题和一个聚合维度，同一二阶主题的聚合维度须保持一致；这属于单主归属编辑视图。原字段和示例保留，重建主题/维度映射。多重归属的代码本应先明确本次编辑的主归属再使用该视图。
 
 所有应用结果写入独立空目录，已有结果不会覆盖；输入文件不修改。

@@ -6,11 +6,22 @@ import math
 from .topic_metrics import rbo
 
 
+def finite_number(value):
+    try:
+        return type(value) in (int, float) and math.isfinite(value)
+    except OverflowError:
+        return False
+
+
 def cosine(left, right):
-    if not left or len(left) != len(right) or any(not math.isfinite(x) for x in [*left, *right]):
+    if not isinstance(left, (list, tuple)) or not isinstance(right, (list, tuple)) or not left or len(left) != len(right) or any(not finite_number(x) for x in [*left, *right]):
         raise ValueError("Centroids need matching nonempty finite vectors")
-    denominator = math.sqrt(sum(x*x for x in left) * sum(x*x for x in right))
-    return sum(a*b for a,b in zip(left,right)) / denominator if denominator else 0.0
+    left_scale, right_scale = max(map(abs, left)), max(map(abs, right))
+    if not left_scale or not right_scale:
+        return 0.0
+    a, b = [x/left_scale for x in left], [x/right_scale for x in right]
+    value = math.fsum(x*y for x,y in zip(a,b)) / (math.hypot(*a) * math.hypot(*b))
+    return max(-1.0, min(1.0, value))
 
 
 def maximum_assignment(scores):
@@ -76,8 +87,10 @@ def assignment_metrics(left, right):
 
 
 def validate_run(run):
+    if not isinstance(run, dict):
+        raise ValueError("A topic run must be an object")
     topics = run.get("topics")
-    if not isinstance(topics, list) or not topics:
+    if not isinstance(topics, list) or not topics or any(not isinstance(t, dict) for t in topics):
         raise ValueError("Each run needs a nonempty topics array")
     ids = [t.get("id") for t in topics]
     if any(not isinstance(i,str) or not i for i in ids) or len(set(ids)) != len(ids):
@@ -91,9 +104,9 @@ def validate_run(run):
             raise ValueError("Document IDs must be unique nonempty strings")
         if "probabilities" in run:
             matrix = run["probabilities"]
-            if len(matrix) != len(docs) or any(len(row) != len(topics) or any(not math.isfinite(x) or x<0 for x in row) or sum(row)<=0 for row in matrix):
+            if not isinstance(matrix, list) or len(matrix) != len(docs) or any(not isinstance(row, list) or len(row) != len(topics) or any(not finite_number(x) or x<0 for x in row) or not 0 < sum(row) < math.inf for row in matrix):
                 raise ValueError("Probabilities require a nonnegative nonzero row per document and column per topic")
-        if "labels" in run and (len(run["labels"]) != len(docs) or any(not isinstance(x,(str,int)) for x in run["labels"])):
+        if "labels" in run and (not isinstance(run["labels"], list) or len(run["labels"]) != len(docs) or any(type(x) not in (str,int) for x in run["labels"])):
             raise ValueError("Labels require one string/integer per document")
     elif "labels" in run or "probabilities" in run:
         raise ValueError("Document IDs are required with labels or probabilities")
@@ -101,8 +114,8 @@ def validate_run(run):
 
 def compare_runs(left, right, weights=None):
     validate_run(left); validate_run(right)
-    weights = weights or {"rbo": .35, "jaccard": .15, "centroid": .5}
-    if set(weights) != {"rbo", "jaccard", "centroid"} or any(not math.isfinite(v) or v<0 for v in weights.values()) or sum(weights.values())<=0:
+    weights = {"rbo": .35, "jaccard": .15, "centroid": .5} if weights is None else weights
+    if not isinstance(weights, dict) or set(weights) != {"rbo", "jaccard", "centroid"} or any(not finite_number(v) or v<0 for v in weights.values()) or not 0 < sum(weights.values()) < math.inf:
         raise ValueError("Use nonnegative finite rbo/jaccard/centroid weights with positive sum")
     total_weight = sum(weights.values())
     weights = {k:v/total_weight for k,v in weights.items()}

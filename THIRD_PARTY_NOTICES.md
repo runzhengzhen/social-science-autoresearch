@@ -21,3 +21,7 @@ The coding curation workflow is adapted from the local GTFlow normalization and 
 ## Topic comparison and graph extensions
 
 Topic matching and distribution comparison adapt the local topic-research utilities. The Hungarian assignment implementation and validation are included in the integration code. Graph relation import, SVG figures and GraphML/GEXF export adapt the separately prepared local PolicyGraphRAG public modules. Neither addition bundles model weights, corpora or private results.
+
+## Source manifests and Word footnotes
+
+The source-manifest and native-footnote modules generalize locally maintained provenance-ledger and document-delivery workflows. They use Python standard-library implementations and explicit input schemas. Project-specific paths, manuscript text, bibliographic records and prior document outputs are excluded.
