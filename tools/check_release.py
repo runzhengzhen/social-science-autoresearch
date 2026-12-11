@@ -31,7 +31,8 @@ def candidates(root: Path):
             elif path.is_symlink():
                 yield path
                 dirs.remove(name)
-        for name in names:yield Path(base)/name
+        for name in names:
+            if name != ".git":yield Path(base)/name
 
 
 def allowed(relative: Path):

@@ -1,21 +1,59 @@
-MIT License
+Runzhengzhen Personal Noncommercial License 1.0
+SPDX-License-Identifier: LicenseRef-Runzhengzhen-Personal-Noncommercial-1.0
 
-Copyright (c) 2026 AutoResearch contributors
+Copyright (c) 2026 runzhengzhen. All rights reserved except as granted below.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+1. Scope
+This license applies to all material owned by runzhengzhen in this distribution,
+including its original code, documentation, examples and templates (the
+"Materials"). Third-party material is identified in the accompanying notices
+and is governed by its own license.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+2. Personal noncommercial permission
+You may download, inspect, run, privately copy and privately modify the
+Materials for your own personal noncommercial use. This includes individual
+learning and creating content for a personal, nonmonetized account. You must
+retain this license and applicable copyright and third-party notices.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+3. Uses requiring separate written authorization
+Commercial use and redistribution require prior written authorization from
+runzhengzhen, except where independently permitted under section 5 or law.
+Commercial use includes use for an employer, client or business; paid services;
+and monetized, advertising-supported, sponsored or revenue-generating work.
+Redistribution includes giving copies or modified copies to others, rehosting,
+publishing packages, bundling into other products, resale and sublicensing.
+Providing the Materials as a service to others also requires authorization.
+Linking to the original project without supplying copies is permitted.
+For authorization, open an issue at:
+https://github.com/runzhengzhen/media-workbench/issues
+
+4. Hosting-platform rights
+Nothing here limits rights granted under applicable hosting-platform terms,
+including GitHub's rights to display the public repository and users' rights
+to view and fork it through GitHub. Those rights do not grant other uses.
+Public source availability does not make this license an open-source license.
+
+5. Independent rights
+This license does not revoke rights already granted under a prior license or
+separate written agreement. It does not impose additional restrictions on
+third-party material distributed under its own license; the applicable notices
+and permissions must be retained. See the accompanying third-party notices.
+
+6. Content and reserved rights
+You retain your rights in your inputs and outputs. This license does not claim
+ownership of user-created content or restrict outputs merely because the tools
+were used to create them; using the Materials commercially still requires the
+authorization in section 3. It grants no rights to third-party content, fonts,
+photographs, logos, trademarks, patents, Adobe software or platform accounts.
+All rights not expressly granted are reserved.
+
+7. Disclaimer
+THE MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO MERCHANTABILITY, FITNESS FOR A PARTICULAR
+PURPOSE AND NONINFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, THE AUTHORS AND
+COPYRIGHT HOLDERS SHALL NOT BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM THE MATERIALS OR THEIR USE.
+
+8. Termination
+Permission under this license terminates if you violate its conditions. This
+does not terminate independent rights under the licenses in section 5.

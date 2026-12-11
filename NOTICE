@@ -1,6 +1,6 @@
 Social Science AutoResearch
 
-Original integration and release changes: Copyright (c) 2026 AutoResearch contributors, MIT.
+Original material owned by runzhengzhen in this distribution uses the personal noncommercial license in LICENSE. Existing grants are not revoked.
 
 Bundled third-party code:
 1. src/ssresearch/gtflow_saturation.py and GTFlow-derived curation in src/ssresearch/coding.py

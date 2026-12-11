@@ -1,6 +1,6 @@
 # Licenses and dependencies
 
-The repository's original release code uses the MIT license. Bundled third-party source keeps its original notices; see [NOTICE](NOTICE) and [LICENSES](LICENSES).
+The author's original material in this distribution uses the personal noncommercial license in LICENSE. Prior grants are not revoked. Bundled third-party source keeps its original notices; see [NOTICE](NOTICE) and [LICENSES](LICENSES).
 
 Flask, pypdf, OpenAI and Anthropic SDKs, Pydantic, termcolor, python-docx and optional PyMuPDF are installed separately. Consult each dependency's license before redistribution. PyMuPDF offers AGPL and commercial licensing options.
 
